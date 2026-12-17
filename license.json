@@ -1,0 +1,21 @@
+{
+  "name": "成人谱系特征自我观察色环",
+  "adaptedFrom": {
+    "instrument": "Autism Symptom Dimensions Questionnaire (ASDQ)",
+    "authors": "Thomas W. Frazier et al.",
+    "year": 2023,
+    "doi": "10.1111/dmcn.15497",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Autism_Symptom_Dimensions_Questionnaire_(ASDQ).pdf",
+    "changes": [
+      "独立译为简体中文",
+      "由 2 至 21 岁他评改为成人第一人称自评",
+      "调整题干人称并替换部分儿童示例",
+      "将 26、31、33、34、35 题中的部分程度词调为中性表述",
+      "图表视觉与交互为原创设计"
+    ]
+  },
+  "notice": "题目改编自 ASDQ。原文依据 CC BY 4.0 协议公开。本成人中文自评改编未经临床验证，仅用于个人自我观察，不构成筛查结论或医学诊断。",
+  "technicalManualUse": "技术手册仅用于核对 1–5 计分、1–17 反向计分与九个分量表的题号映射；未复制其正文、表格或解释性输出。"
+}

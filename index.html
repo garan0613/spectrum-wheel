@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>谱系色环 · 成人特征自我观察</title>
+  <meta name="description" content="免费、无广告的成人谱系特征自我观察色环。作答与计算均在浏览器中完成，不作医学诊断。" />
+  <meta property="og:title" content="谱系色环 · 成人特征自我观察" />
+  <meta property="og:description" content="答 39 题，绘出九个维度与四个补充条目的多维特征色环。" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: #F7F4EE; color: #23262E; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      line-height: 1.55;
+    }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- 顶部轻量导航栏（自动避让安全区与宿主胶囊） -->
+    <header id="top-bar" class="top-bar">
+      <div class="top-bar-inner">
+        <button id="btn-nav-back" class="icon-btn" type="button" aria-label="返回" hidden>
+          <span class="icon-chevron" aria-hidden="true">&#8249;</span>
+          <span id="nav-back-label" class="icon-btn-text">首页</span>
+        </button>
+        <div id="top-bar-title" class="top-bar-title">谱系色环</div>
+        <button id="btn-nav-about" class="ghost-pill-btn" type="button">说明</button>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-content">
+      <!-- 视图 1：首屏欢迎页（JS 未运行前即完整可读、可辨识） -->
+      <section id="view-welcome" class="view view-welcome" aria-label="工具首页">
+        <div class="hero-card">
+          <div class="hero-badge-row">
+            <span class="badge-pill badge-pill-soft">39 项 · 约 4 分钟</span>
+          </div>
+
+          <h1 class="hero-title">谱系色环 · 成人特征自我观察</h1>
+          <p class="hero-subtitle">改编自开源量表 ASDQ（39 项），绘出属于你的多维特征色环。</p>
+
+          <!-- 原创星盘棱镜示例缩略图（明确标明示例轮廓） -->
+          <div class="hero-preview-box">
+            <div class="hero-preview-stage">
+              <svg class="hero-preview-svg" viewBox="0 0 260 260" role="img" aria-label="原创星盘棱镜色环示例轮廓">
+                <circle cx="130" cy="130" r="114" fill="#FCFBF7" stroke="#E7E0D3" stroke-width="1" />
+                <circle cx="130" cy="130" r="90" fill="none" stroke="#EFE9DE" stroke-width="1" />
+                <circle cx="130" cy="130" r="66" fill="none" stroke="#EFE9DE" stroke-width="1" />
+                <circle cx="130" cy="130" r="42" fill="#FFFDF9" stroke="#E4DDD0" stroke-width="1" />
+                <!-- 10 簇原创棱镜折瓣示意 -->
+                <g transform="translate(130,130)">
+                  <!-- 珊瑚：基础社交沟通 -->
+                  <g transform="rotate(-76)"><rect x="-4" y="-76" width="8" height="30" rx="4" fill="#D8705B" opacity="0.82" /></g>
+                  <g transform="rotate(-66)"><rect x="-4" y="-88" width="8" height="42" rx="4" fill="#D8705B" opacity="0.92" /></g>
+                  <g transform="rotate(-56)"><rect x="-4" y="-66" width="8" height="20" rx="4" fill="#D8705B" opacity="0.72" /></g>
+                  <!-- 琥珀：亲近与联结 -->
+                  <g transform="rotate(-38)"><rect x="-4" y="-102" width="8" height="56" rx="4" fill="#DE9543" opacity="0.94" /></g>
+                  <g transform="rotate(-28)"><rect x="-4" y="-92" width="8" height="46" rx="4" fill="#DE9543" opacity="0.88" /></g>
+                  <!-- 金黄：换位理解 -->
+                  <g transform="rotate(-8)"><rect x="-4" y="-78" width="8" height="32" rx="4" fill="#C9AE3A" opacity="0.82" /></g>
+                  <g transform="rotate(2)"><rect x="-4" y="-84" width="8" height="38" rx="4" fill="#C9AE3A" opacity="0.88" /></g>
+                  <!-- 鼠尾草绿：同伴关系 -->
+                  <g transform="rotate(22)"><rect x="-4" y="-70" width="8" height="24" rx="4" fill="#63A073" opacity="0.76" /></g>
+                  <g transform="rotate(32)"><rect x="-4" y="-82" width="8" height="36" rx="4" fill="#63A073" opacity="0.86" /></g>
+                  <!-- 青瓷：重复动作 -->
+                  <g transform="rotate(52)"><rect x="-4" y="-94" width="8" height="48" rx="4" fill="#499C9A" opacity="0.90" /></g>
+                  <g transform="rotate(62)"><rect x="-4" y="-86" width="8" height="40" rx="4" fill="#499C9A" opacity="0.84" /></g>
+                  <!-- 霁蓝：坚持一致与常规 -->
+                  <g transform="rotate(84)"><rect x="-4" y="-98" width="8" height="52" rx="4" fill="#5289B8" opacity="0.92" /></g>
+                  <g transform="rotate(94)"><rect x="-4" y="-82" width="8" height="36" rx="4" fill="#5289B8" opacity="0.84" /></g>
+                  <!-- 群青：感官敏感 -->
+                  <g transform="rotate(116)"><rect x="-4" y="-106" width="8" height="60" rx="4" fill="#6873B8" opacity="0.96" /></g>
+                  <g transform="rotate(126)"><rect x="-4" y="-100" width="8" height="54" rx="4" fill="#6873B8" opacity="0.92" /></g>
+                  <!-- 紫藤：感官兴趣 -->
+                  <g transform="rotate(148)"><rect x="-4" y="-96" width="8" height="50" rx="4" fill="#8D6CB0" opacity="0.90" /></g>
+                  <g transform="rotate(158)"><rect x="-4" y="-88" width="8" height="42" rx="4" fill="#8D6CB0" opacity="0.86" /></g>
+                  <!-- 烟霞玫瑰：局限兴趣 -->
+                  <g transform="rotate(180)"><rect x="-4" y="-104" width="8" height="58" rx="4" fill="#BA6B8D" opacity="0.94" /></g>
+                  <g transform="rotate(190)"><rect x="-4" y="-92" width="8" height="46" rx="4" fill="#BA6B8D" opacity="0.88" /></g>
+                  <!-- 雾灰：补充条目（未归入分量表） -->
+                  <g transform="rotate(214)"><rect x="-4" y="-74" width="8" height="28" rx="4" fill="#8E95A0" opacity="0.78" /></g>
+                  <g transform="rotate(224)"><rect x="-4" y="-64" width="8" height="18" rx="4" fill="#8E95A0" opacity="0.68" /></g>
+                </g>
+                <text x="130" y="126" text-anchor="middle" font-size="11" fill="#767B86" letter-spacing="1.5">示例轮廓</text>
+                <text x="130" y="143" text-anchor="middle" font-size="13" font-weight="600" fill="#2B2F3A">39 瓣星盘</text>
+              </svg>
+            </div>
+            <p class="hero-preview-caption">示例轮廓 · 按你的作答生成专属色环</p>
+          </div>
+
+          <div id="welcome-resume-banner" class="resume-banner" hidden>
+            <div class="resume-banner-text">
+              <strong id="resume-title">检测到上次未完成的进度</strong>
+              <span id="resume-desc">已作答 0 / 39 题</span>
+            </div>
+          </div>
+
+          <p id="welcome-draft-notice" class="draft-notice" role="status" hidden></p>
+
+          <div class="hero-actions">
+            <button id="btn-start" class="btn btn-primary btn-block" type="button" disabled>正在准备题表…</button>
+            <div id="welcome-secondary-actions" class="action-row" hidden>
+              <button id="btn-view-current-wheel" class="btn btn-secondary btn-half" type="button">查看当前色环</button>
+              <button id="btn-restart-fresh" class="btn btn-ghost btn-half" type="button">重新开始</button>
+            </div>
+          </div>
+
+          <p id="startup-status" class="startup-status" role="status">正在载入题表，若长时间未响应请退出后重新打开。</p>
+        </div>
+
+        <p class="subtle-footnote">仅供自我观察，不作医学诊断 · 详情见右上角「说明」</p>
+      </section>
+
+      <!-- 视图 2：沉浸逐题作答页 -->
+      <section id="view-quiz" class="view view-quiz" aria-label="逐题作答" hidden>
+        <div class="quiz-progress-card">
+          <div class="quiz-progress-top">
+            <div class="quiz-counter">
+              <span class="quiz-counter-label">进度</span>
+              <strong id="quiz-progress-text" class="quiz-counter-value">已答 0 / 39</strong>
+            </div>
+            <button id="btn-open-overview" class="pill-action-btn" type="button">题号总览</button>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="quiz-progress-fill" class="progress-fill"></div>
+          </div>
+          <div id="quiz-storage-hint" class="storage-hint" role="status" hidden></div>
+        </div>
+
+        <article class="question-card" aria-live="polite">
+          <div class="question-meta">
+            <span id="question-group-pill" class="group-pill">
+              <span id="question-group-dot" class="group-dot" aria-hidden="true"></span>
+              <span id="question-group-name">基础社交沟通</span>
+            </span>
+            <span id="question-number" class="question-number">第 1 / 39 题</span>
+          </div>
+
+          <h2 id="question-text" class="question-text"></h2>
+
+          <div id="options-list" class="options-list" role="radiogroup" aria-label="频率选项"></div>
+        </article>
+
+        <div class="quiz-nav-bar">
+          <button id="btn-prev-question" class="btn btn-secondary quiz-nav-btn" type="button">上一题</button>
+          <button id="btn-jump-result" class="btn btn-soft quiz-nav-mid" type="button">预览色环</button>
+          <button id="btn-next-question" class="btn btn-primary quiz-nav-btn" type="button">下一题</button>
+        </div>
+      </section>
+
+      <!-- 视图 3：谱系色环结果页 -->
+      <section id="view-result" class="view view-result" aria-label="色环结果" hidden>
+        <div class="result-wheel-card">
+          <div class="result-header">
+            <div>
+              <h2 class="result-title">我的谱系色环</h2>
+              <p id="result-completion-text" class="result-subtitle">已作答 39 / 39 题</p>
+            </div>
+            <button id="btn-edit-answers" class="ghost-pill-btn" type="button">返回重选</button>
+          </div>
+
+          <div id="wheel-stage" class="wheel-stage">
+            <canvas id="wheel-canvas" class="wheel-canvas" width="900" height="900" aria-label="39 项谱系色环交互图"></canvas>
+          </div>
+          <p class="wheel-interact-tip">轻点色环上的任意一瓣，可查看并修改该题</p>
+
+          <!-- 点击花瓣后的单题明细条 -->
+          <div id="petal-inspector" class="petal-inspector" hidden>
+            <div class="petal-inspector-top">
+              <span id="inspector-badge" class="group-pill"></span>
+              <button id="btn-inspector-edit" class="text-link-btn" type="button">去修改这题</button>
+            </div>
+            <p id="inspector-question" class="inspector-question"></p>
+            <div class="inspector-meta-row">
+              <span id="inspector-answer" class="inspector-meta-chip"></span>
+              <span id="inspector-plot" class="inspector-meta-chip inspector-meta-chip-soft"></span>
+            </div>
+          </div>
+
+          <!-- 选填海报角标（页内输入框，不用 window.prompt） -->
+          <div class="poster-label-row">
+            <label for="input-poster-note" class="poster-label-title">海报角标（选填，最多 12 字）</label>
+            <input id="input-poster-note" class="text-input" type="text" maxlength="12" placeholder="例如：留给自己的观察记录" autocomplete="off" />
+          </div>
+
+          <div class="result-primary-actions">
+            <button id="btn-open-poster" class="btn btn-primary btn-block" type="button">生成 3:4 分享海报</button>
+          </div>
+        </div>
+
+        <!-- 九个正式分量表摘要 -->
+        <div class="info-card">
+          <div class="section-heading-row">
+            <h3 class="section-heading">九个维度轮廓</h3>
+            <span class="tiny-meta">1–5 分</span>
+          </div>
+          <div id="result-groups-list" class="dimension-list"></div>
+        </div>
+
+        <!-- 补充条目单列 -->
+        <div class="info-card info-card-ungrouped">
+          <div class="section-heading-row">
+            <h3 class="section-heading">补充条目</h3>
+            <span class="tiny-meta">第 36–39 题</span>
+          </div>
+          <div id="result-ungrouped-list" class="ungrouped-list"></div>
+        </div>
+
+        <!-- 轻量页脚操作与说明 -->
+        <div class="result-footer-bar">
+          <div class="result-footer-actions">
+            <button id="btn-result-about" class="btn btn-secondary btn-half" type="button">来源与说明</button>
+            <button id="btn-result-reset" class="btn btn-ghost btn-half" type="button">清空并重测</button>
+          </div>
+          <p class="subtle-footnote">仅供自我观察，不作医学诊断</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- 弹层 1：39 题总览与跳题盘 -->
+    <div id="modal-overview" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-overview-title" hidden>
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h3 id="modal-overview-title" class="modal-title">全部 39 题总览</h3>
+          <button id="btn-close-overview" class="modal-close-btn" type="button" aria-label="关闭">关闭</button>
+        </div>
+        <div class="overview-legend">
+          <span class="legend-item"><i class="legend-swatch swatch-done"></i>已答</span>
+          <span class="legend-item"><i class="legend-swatch swatch-todo"></i>未答</span>
+        </div>
+        <div id="overview-body" class="modal-body overview-body"></div>
+      </div>
+    </div>
+
+    <!-- 弹层 2：3:4 高清分享海报预览 + 浏览器下载 -->
+    <div id="modal-poster" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-poster-title" hidden>
+      <div class="modal-sheet modal-sheet-tall">
+        <div class="modal-header">
+          <h3 id="modal-poster-title" class="modal-title">3:4 谱系色环海报</h3>
+          <button id="btn-close-poster" class="modal-close-btn" type="button" aria-label="关闭">关闭</button>
+        </div>
+        <div class="modal-body poster-modal-body">
+          <div class="poster-frame">
+            <img id="poster-preview-img" class="poster-preview-img" alt="谱系色环 3 比 4 高清海报预览" />
+          </div>
+          <p class="poster-save-hint">手机端也可长按海报保存</p>
+          <p id="poster-status-msg" class="poster-status-msg" role="status"></p>
+          <div class="poster-action-stack">
+            <button id="btn-save-album" class="btn btn-primary btn-block" type="button">下载高清 PNG</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 弹层 3：来源、CC BY 4.0 协议与适配说明 -->
+    <div id="modal-about" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-about-title" hidden>
+      <div class="modal-sheet modal-sheet-tall">
+        <div class="modal-header">
+          <h3 id="modal-about-title" class="modal-title">来源、协议与说明</h3>
+          <button id="btn-close-about" class="modal-close-btn" type="button" aria-label="关闭">关闭</button>
+        </div>
+        <div id="about-body" class="modal-body about-body"></div>
+      </div>
+    </div>
+
+    <!-- 轻量页内吐司提示 -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <!-- 经典外置 defer 脚本，按依赖顺序加载 -->
+  <script defer src="./data/asdq-data.js"></script>
+  <script defer src="./assets/wheel-renderer.js"></script>
+  <script defer src="./assets/app.js"></script>
+</body>
+</html>

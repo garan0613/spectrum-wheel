@@ -758,13 +758,13 @@ button:disabled {
   margin-top: 2px;
 }
 
-/* Chrome 61 兼容 1:1 比例画布框 */
+/* 网页版使用自身宽度锁定 1:1，避免 max-width 下百分比内边距按父级宽度计算 */
 .wheel-stage {
   position: relative;
   width: 100%;
   max-width: 460px;
+  aspect-ratio: 1 / 1;
   margin: 0 auto;
-  padding-top: 100%;
   border-radius: 16px;
   background: #FCFBF7;
   border: 1px solid #EFE9DC;
